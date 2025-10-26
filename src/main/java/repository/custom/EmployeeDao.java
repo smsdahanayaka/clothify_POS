@@ -1,0 +1,12 @@
+package repository.custom;
+
+import repository.CrudDao;
+import dto.EmployeeDto;
+import dto.item.EmployeeTM;
+import javafx.collections.ObservableList;
+
+import java.sql.SQLException;
+
+public interface EmployeeDao extends CrudDao<EmployeeDto,Integer> {
+    ObservableList<EmployeeTM> findAll() throws SQLException, ClassNotFoundException;
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import com.jfoenix.controls.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.UserRegistrationFormController"
+            prefWidth="500" prefHeight="400">
+
+   <!-- Background -->
+   <Rectangle width="500" height="400" fill="linear-gradient(to right, #0f2027, #203a43, #2c5364)"/>
+
+   <!-- Back Button -->
+   <JFXButton fx:id="btnBack" text="Back" onAction="#backBtnOnAction"
+              layoutX="20" layoutY="20"
+              style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;"/>
+
+   <VBox layoutX="50" layoutY="80" spacing="15" AnchorPane.leftAnchor="50" AnchorPane.rightAnchor="50">
+      <children>
+         <Label text="User Registration" style="-fx-text-fill: white; -fx-font-size: 28px;"/>
+
+         <JFXTextField fx:id="txtUserName" promptText="Username" style="-fx-text-fill: white;"/>
+         <JFXTextField fx:id="txtEmail" promptText="Email" style="-fx-text-fill: white;"/>
+         <JFXComboBox fx:id="cmbUserType" promptText="User Type">
+            <items>
+               <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Admin"/>
+                  <String fx:value="User"/>
+               </FXCollections>
+            </items>
+         </JFXComboBox>
+         <JFXPasswordField fx:id="txtUserPassword" promptText="Password" style="-fx-text-fill: white;"/>
+         <JFXPasswordField fx:id="txtConformUserPassword" promptText="Confirm Password" style="-fx-text-fill: white;"/>
+
+         <JFXButton fx:id="btnCreate" text="Create User" onAction="#btnCreateOnAction"
+                    style="-fx-background-color: #00c6ff; -fx-text-fill: white; -fx-font-weight: bold;"/>
+      </children>
+   </VBox>
+
+</AnchorPane>

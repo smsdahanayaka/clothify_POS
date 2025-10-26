@@ -1,0 +1,32 @@
+#version: "3.8"
+#
+#services:
+#  mysql:
+#    image: mysql:8.0
+#    container_name: clothify_db
+#    restart: always
+#    environment:
+#      MYSQL_ROOT_PASSWORD: root
+#      MYSQL_DATABASE: clothfystore
+#    ports:
+#      - "3306:3306"
+#    volumes:
+#      - db_data:/var/lib/mysql
+#
+#  clothify-app:
+#    build: .
+#    container_name: clothify_app
+#    depends_on:
+#      - mysql
+#    environment:
+#      DB_URL: jdbc:mysql://mysql:3306/clothify
+#      DB_USER: root
+#      DB_PASS: root
+#    command: ["mvn", "javafx:run"]
+#    ports:
+#      - "8080:8080"
+#    volumes:
+#      - .:/app
+#
+#volumes:
+#  db_data:

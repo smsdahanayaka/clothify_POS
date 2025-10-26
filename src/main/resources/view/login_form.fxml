@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXPasswordField?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="root" prefHeight="555.0" prefWidth="801.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.LoginFormController"
+            stylesheets="@../css/dashboard-theme.css">
+
+   <children>
+
+      <!-- Background -->
+      <Rectangle width="801" height="555"
+                 fill="linear-gradient(to right, #0f2027, #203a43, #2c5364)" />
+
+      <!-- Left Side (Brand Section) -->
+      <AnchorPane prefWidth="330.0" prefHeight="555.0" styleClass="sidebar">
+         <children>
+            <ImageView fitHeight="80.0" fitWidth="80.0" layoutX="120.0" layoutY="80.0" preserveRatio="true">
+               <image>
+                  <Image url="@../img/icons8-clothing-store-64.png"/>
+               </image>
+            </ImageView>
+
+            <Label layoutX="75.0" layoutY="180.0" text="Clothify POS" styleClass="title-label"/>
+
+            <Label layoutX="60.0" layoutY="250.0" prefWidth="210.0"
+                   text="Smart retail management made simple and modern."
+                   wrapText="true" textFill="#dddddd" style="-fx-font-size: 13px; -fx-text-alignment: center;" />
+
+            <Label layoutX="65.0" layoutY="500.0"
+                   text="© 2025 Shan Dahanayaka | All Rights Reserved"
+                   styleClass="footer-label"/>
+         </children>
+      </AnchorPane>
+
+      <!-- Right Side (Login Form) -->
+      <AnchorPane layoutX="330.0" prefHeight="555.0" prefWidth="471.0">
+
+         <Label layoutX="190.0" layoutY="60.0" text="Login" textFill="WHITE">
+            <font>
+               <Font name="System Bold" size="40.0" />
+            </font>
+         </Label>
+
+         <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="125.0" layoutY="195.0" preserveRatio="true">
+            <image>
+               <Image url="@../img/icons8-email-50.png" />
+            </image>
+         </ImageView>
+         <JFXTextField fx:id="txtEmail" layoutX="160.0" layoutY="190.0"
+                       prefHeight="40.0" prefWidth="240.0"
+                       promptText="Email"
+                       style="-fx-background-radius: 10; -fx-text-fill: white;" />
+
+         <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="125.0" layoutY="260.0" preserveRatio="true">
+            <image>
+               <Image url="@../img/icons8-password-50.png" />
+            </image>
+         </ImageView>
+         <JFXPasswordField fx:id="txtPassword" layoutX="160.0" layoutY="255.0"
+                           prefHeight="40.0" prefWidth="240.0"
+                           promptText="Password"
+                           style="-fx-background-radius: 10; -fx-text-fill: white;" />
+
+         <Label layoutX="160.0" layoutY="305.0" text="Forgot Password?"
+                textFill="#00c6ff" underline="true"
+                onMouseClicked="#lblMouseClickOnAction">
+            <cursor>
+               <Cursor fx:constant="HAND"/>
+            </cursor>
+         </Label>
+
+         <JFXButton layoutX="160.0" layoutY="350.0"
+                    prefHeight="40.0" prefWidth="240.0"
+                    text="Login"
+                    styleClass="jfx-button"
+                    onAction="#btnLoginOnAction" />
+
+         <Label layoutX="165.0" layoutY="410.0"
+                text="Not a member ?" textFill="#cccccc" />
+         <Label layoutX="260.0" layoutY="410.0"
+                text="Register" textFill="#00c6ff" underline="true"
+                onMouseClicked="#lblRegisterMouseClickOnAction">
+            <cursor>
+               <Cursor fx:constant="HAND" />
+            </cursor>
+         </Label>
+
+      </AnchorPane>
+
+   </children>
+</AnchorPane>

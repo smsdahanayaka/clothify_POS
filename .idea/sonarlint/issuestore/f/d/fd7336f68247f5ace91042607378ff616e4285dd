@@ -1,0 +1,7 @@
+
+¶
+java:S6548"˜A Singleton implementation was detected. Make sure the use of the Singleton pattern is required and the implementation is the right one for the context.(® ©þ8æ§ãñ¡3
+ 
+java:S1130"~Remove the declaration of thrown exception 'java.lang.ClassNotFoundException', as it cannot be thrown from constructor's body.(—ŽÊÍÿÿÿÿÿ8é§ãñ¡3
+K
+java:S2115")Add password protection to this database.(ŠÈãîýÿÿÿÿ8ê§ãñ¡3

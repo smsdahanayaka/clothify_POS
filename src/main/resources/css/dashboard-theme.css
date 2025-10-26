@@ -1,0 +1,55 @@
+.root {
+    -fx-font-family: "Poppins", "Segoe UI", sans-serif;
+    -fx-background-color: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 0 20 20 0;
+    -fx-border-color: rgba(255,255,255,0.1);
+    -fx-border-width: 0 1 0 0;
+}
+
+/* Labels */
+.label {
+    -fx-text-fill: #ffffff;
+}
+
+.title-label {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00c6ff;
+}
+
+/* Buttons */
+.jfx-button {
+    -fx-background-radius: 12;
+    -fx-background-color: #00c6ff;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0.5, 0, 2);
+    -jfx-button-type: RAISED;
+}
+
+.jfx-button:hover {
+    -fx-background-color: #0072ff;
+}
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 8, 0.3, 0, 2);
+}
+
+.icon-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Footer label */
+.footer-label {
+    -fx-font-size: 10px;
+    -fx-text-fill: #aaaaaa;
+}
