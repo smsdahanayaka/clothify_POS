@@ -1,8 +1,8 @@
 package controller;
 
 import com.jfoenix.controls.JFXTextField;
-import repository.DaoFactory;
-import repository.custom.EmployeeDao;
+import service.ServiceFactory;
+import service.custom.EmployeeService;
 import dto.EmployeeDto;
 import dto.item.EmployeeTM;
 import javafx.collections.ObservableList;
@@ -42,7 +42,7 @@ public class EmployeeRegistrationFormController implements Initializable {
     public DatePicker dEmpDate;
     public ComboBox cmbTitle;
 
-    EmployeeDao employeeDao = DaoFactory.getDaoFactory().getDaoType(DaoFactory.DaoType.EMPLOYEE);
+    EmployeeService employeeService = ServiceFactory.getServiceFactory().getServiceType(ServiceFactory.ServiceType.EMPLOYEE);
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -88,6 +88,10 @@ public class EmployeeRegistrationFormController implements Initializable {
     }
 
     public void btnSaveOnAction(ActionEvent actionEvent){
+        if (txtEmpName.getText().isEmpty() || cmbTitle.getValue() == null || dEmpDate.getValue() == null) {
+            new Alert(Alert.AlertType.ERROR, "Please fill all required fields !").show();
+            return;
+        }
         EmployeeDto employee=new EmployeeDto(
                 txtEmpName.getText(),
                 cmbTitle.getSelectionModel().getSelectedItem().toString(),
@@ -99,7 +103,7 @@ public class EmployeeRegistrationFormController implements Initializable {
                 txtEmpBankBranch.getText()
         );
         try {
-            boolean isAdd = employeeDao.save(employee);
+            boolean isAdd = employeeService.save(employee);
             if (isAdd){
                 new Alert(Alert.AlertType.INFORMATION,"Employer Add Successfully !").show();
                 loadTable();
@@ -127,7 +131,7 @@ public class EmployeeRegistrationFormController implements Initializable {
     public void loadTable(){
 
         try {
-            ObservableList <EmployeeTM> all = employeeDao.findAll();
+            ObservableList <EmployeeTM> all = employeeService.findAll();
             empTable.setItems(all);
         } catch (SQLException | ClassNotFoundException e) {
             new Alert(Alert.AlertType.ERROR, e.getMessage()).show();
@@ -136,6 +140,10 @@ public class EmployeeRegistrationFormController implements Initializable {
     }
 
     public void btnUpdateOnAction(ActionEvent actionEvent) {
+        if (txtEmpId.getText().isEmpty() || cmbTitle.getValue() == null || dEmpDate.getValue() == null) {
+            new Alert(Alert.AlertType.ERROR, "Please select an employee to update !").show();
+            return;
+        }
         EmployeeDto employee=new EmployeeDto(
                 txtEmpName.getText(),
                 cmbTitle.getSelectionModel().getSelectedItem().toString(),
@@ -147,7 +155,7 @@ public class EmployeeRegistrationFormController implements Initializable {
                 txtEmpBankBranch.getText()
         );
         try {
-            boolean isUpdate = employeeDao.update(employee, Integer.valueOf(txtEmpId.getText()));
+            boolean isUpdate = employeeService.update(employee, Integer.valueOf(txtEmpId.getText()));
             if(isUpdate){
                 new Alert(Alert.AlertType.INFORMATION,"Employer Update Successfully !").show();
                 loadTable();
@@ -161,7 +169,7 @@ public class EmployeeRegistrationFormController implements Initializable {
 
     public void btnDeleteOnAction(ActionEvent actionEvent) {
         try {
-            boolean delete = employeeDao.delete(Integer.valueOf(txtEmpId.getText()));
+            boolean delete = employeeService.delete(Integer.valueOf(txtEmpId.getText()));
             if(delete){
                 new Alert(Alert.AlertType.INFORMATION,"Employer DELETE Successfully !").show();
                 loadTable();
@@ -177,7 +185,7 @@ public class EmployeeRegistrationFormController implements Initializable {
 
     public void txtIdSearchOnAction(ActionEvent actionEvent) {
         try {
-            EmployeeDto employeeDto=employeeDao.find(Integer.valueOf(txtEmpId.getText()));
+            EmployeeDto employeeDto=employeeService.find(Integer.valueOf(txtEmpId.getText()));
             txtEmpName.setText(employeeDto.getName());
             txtEmpNic.setText(employeeDto.getNic());
             txtEmpAddress.setText(employeeDto.getAddress());

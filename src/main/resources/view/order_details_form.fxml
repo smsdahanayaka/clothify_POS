@@ -44,30 +44,26 @@
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <JFXTextField focusColor="WHITE" layoutX="149.0" layoutY="134.0" prefHeight="25.0" prefWidth="141.0" unFocusColor="#ffaaaa" />
-      <TableView layoutX="54.0" layoutY="187.0" prefHeight="200.0" prefWidth="867.0" styleClass="dashboard-colour2" stylesheets="@../css/Table.css">
+      <JFXTextField fx:id="txtSearchOrderId" onAction="#txtSearchOnAction" focusColor="WHITE" layoutX="149.0" layoutY="134.0" prefHeight="25.0" prefWidth="141.0" unFocusColor="#ffaaaa" />
+      <TableView fx:id="orderTable" layoutX="54.0" layoutY="187.0" prefHeight="200.0" prefWidth="867.0" styleClass="dashboard-colour2" stylesheets="@../css/Table.css">
         <columns>
-          <TableColumn prefWidth="75.0" text="Order ID" />
-          <TableColumn prefWidth="91.0" text="Date" />
-            <TableColumn prefWidth="78.0" text="Total" />
-            <TableColumn prefWidth="129.0" text="Customer Name" />
-            <TableColumn prefWidth="106.0" text="Contact" />
-            <TableColumn prefWidth="127.0" text="Email" />
-            <TableColumn prefWidth="127.0" text="Employee" />
-            <TableColumn prefWidth="133.0" text="Arrears" />
+          <TableColumn fx:id="colOrderId" prefWidth="75.0" text="Order ID" />
+          <TableColumn fx:id="colDate" prefWidth="91.0" text="Date" />
+          <TableColumn fx:id="colTotal" prefWidth="78.0" text="Total" />
+          <TableColumn fx:id="colCustomerName" prefWidth="129.0" text="Customer Name" />
+          <TableColumn fx:id="colContact" prefWidth="106.0" text="Contact" />
+          <TableColumn fx:id="colEmail" prefWidth="127.0" text="Email" />
+          <TableColumn fx:id="colEmployee" prefWidth="127.0" text="Employee" />
+          <TableColumn fx:id="colDiscount" prefWidth="133.0" text="Discount" />
         </columns>
       </TableView>
-      <TableView layoutX="56.0" layoutY="409.0" prefHeight="200.0" prefWidth="867.0" styleClass="dashboard-colour2" stylesheets="@../css/Table.css">
+      <TableView fx:id="detailTable" layoutX="56.0" layoutY="409.0" prefHeight="200.0" prefWidth="867.0" styleClass="dashboard-colour2" stylesheets="@../css/Table.css">
          <columns>
-            <TableColumn prefWidth="75.0" text="Item Code" />
-            <TableColumn prefWidth="105.0" text="Description" />
-            <TableColumn prefWidth="83.0" text="Qty" />
-            <TableColumn prefWidth="98.0" text="Unit Price" />
-            <TableColumn prefWidth="85.0" text="Date" />
-            <TableColumn prefWidth="101.0" text="Discount" />
-            <TableColumn prefWidth="85.0" text="Type" />
-            <TableColumn prefWidth="106.0" text="Size" />
-            <TableColumn prefWidth="128.0" text="Amount" />
+            <TableColumn fx:id="colDetailItemCode" prefWidth="75.0" text="Item Code" />
+            <TableColumn fx:id="colDetailQty" prefWidth="83.0" text="Qty" />
+            <TableColumn fx:id="colDetailUnitPrice" prefWidth="98.0" text="Unit Price" />
+            <TableColumn fx:id="colDetailDiscount" prefWidth="101.0" text="Discount" />
+            <TableColumn fx:id="colDetailAmount" prefWidth="128.0" text="Amount" />
          </columns>
       </TableView>
       <JFXButton ellipsisString="" layoutX="884.0" layoutY="27.0" onAction="#backBtnOnAction" prefHeight="59.0" prefWidth="65.0" textAlignment="CENTER" textFill="WHITE" textOverrun="WORD_ELLIPSIS">

@@ -4,6 +4,7 @@ import com.jfoenix.controls.JFXPasswordField;
 import com.jfoenix.controls.JFXTextField;
 import entity.User;
 import utill.CrudUtil;
+import utill.SessionManager;
 import javafx.event.ActionEvent;
 
 import javafx.fxml.FXMLLoader;
@@ -18,8 +19,6 @@ import javafx.stage.Stage;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import org.mindrot.jbcrypt.BCrypt;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 
 
 public class LoginFormController {
@@ -32,16 +31,16 @@ public class LoginFormController {
         User user = getLogInUser();
         if (user!=null){
             try {
+                // save user info to session
+                SessionManager.getInstance().setCurrentUser(user.getUser_name(), user.getEmail(), user.getUser_type());
+
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/view/dash_bord_form.fxml"));
-              // fxmlLoader.setControllerFactory(controllerClass -> new DashBordFormController(user));
                 Parent root1 = (Parent) fxmlLoader.load();
                 Stage stage = new Stage();
                 stage.setScene(new Scene(root1));
-                // Get the current window
                 Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-                // Close the previous window
                 currentStage.close();
-                stage.setResizable(false);
+                stage.setResizable(true);
                 stage.show();
 
             } catch (Exception e) {
@@ -58,7 +57,7 @@ public class LoginFormController {
     public User getLogInUser() {
         try {
             // First, get the user by email
-            ResultSet rst = CrudUtil.execute("SELECT * FROM user WHERE email = ? AND (user_type = 'Admin' OR user_type = 'User');",
+            ResultSet rst = CrudUtil.execute("SELECT * FROM `user` WHERE email = ? AND (user_type = 'Admin' OR user_type = 'User');",
                     txtEmail.getText());
 
             if (rst.next()) {

@@ -9,11 +9,11 @@ import lombok.*;
 @Setter
 @ToString
 @Entity
-@Table(name = "order")
+@Table(name = "`order`")
 public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String orderId;
+    private Integer orderId;
     private String date;
     private double totalDiscount;
     private double total;

@@ -8,7 +8,7 @@ import lombok.*;
 @Setter
 @ToString
 public class ItemDto {
-    private String itemCode;
+    private Integer itemCode;
     private String description;
     private int quantity;
     private double sellingPrice;

@@ -13,8 +13,8 @@ import lombok.*;
 public class SalesReturn {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String returnId;
-    private String orderId;
+    private Integer returnId;
+    private Integer orderId;
     private double total;
     private String date;
 }

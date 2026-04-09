@@ -13,9 +13,9 @@ import lombok.*;
 public class SupplierInvoice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String invoiceId;
-    private String supplierId;
-    private String itemCode;
+    private Integer invoiceId;
+    private Integer supplierId;
+    private Integer itemCode;
     private String date;
     private int qty;
 }

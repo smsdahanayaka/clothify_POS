@@ -8,7 +8,7 @@ import lombok.*;
 @Setter
 @ToString
 public class OrderDto {
-    private String orderId;
+    private Integer orderId;
     private String date;
     private double totalDiscount;
     private double total;

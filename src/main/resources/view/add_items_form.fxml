@@ -45,7 +45,7 @@
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <JFXTextField editable="false" focusColor="WHITE" layoutX="230.0" layoutY="148.0" prefHeight="25.0" prefWidth="93.0" unFocusColor="#ffaaaa" />
+      <JFXTextField fx:id="txtItemCode" editable="false" focusColor="WHITE" layoutX="230.0" layoutY="148.0" prefHeight="25.0" prefWidth="93.0" unFocusColor="#ffaaaa" />
       <Label layoutX="119.0" layoutY="203.0" text="Supplier" textFill="WHITE">
          <font>
             <Font name="System Bold" size="14.0" />
@@ -56,25 +56,25 @@
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <JFXTextField focusColor="WHITE" layoutX="230.0" layoutY="238.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
+      <JFXTextField fx:id="txtDescription" focusColor="WHITE" layoutX="230.0" layoutY="238.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
       <Label layoutX="120.0" layoutY="292.0" text="Qty" textFill="WHITE">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <JFXTextField focusColor="WHITE" layoutX="230.0" layoutY="279.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
-      <TableView layoutX="100.0" layoutY="375.0" prefHeight="200.0" prefWidth="765.0" styleClass="dashboard-colour2" stylesheets="@../css/Table.css">
+      <JFXTextField fx:id="txtQty" focusColor="WHITE" layoutX="230.0" layoutY="279.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
+      <TableView fx:id="itemTable" layoutX="100.0" layoutY="375.0" prefHeight="200.0" prefWidth="765.0" styleClass="dashboard-colour2" stylesheets="@../css/Table.css">
          <columns>
-            <TableColumn prefWidth="58.0" text="Code" />
-            <TableColumn text="Description" />
-            <TableColumn prefWidth="63.0" text="Qty" />
-            <TableColumn prefWidth="84.0" text="Selling Price" />
-            <TableColumn prefWidth="86.0" text="Buying Price" />
-            <TableColumn prefWidth="55.0" text="Size" />
-            <TableColumn prefWidth="74.0" text="Type" />
-            <TableColumn prefWidth="55.0" text="Profit" />
-            <TableColumn prefWidth="116.0" text="Supplier ID" />
-            <TableColumn prefWidth="92.0" text="Option" />
+            <TableColumn fx:id="colCode" prefWidth="58.0" text="Code" />
+            <TableColumn fx:id="colDesc" text="Description" />
+            <TableColumn fx:id="colQty" prefWidth="63.0" text="Qty" />
+            <TableColumn fx:id="colSellingPrice" prefWidth="84.0" text="Selling Price" />
+            <TableColumn fx:id="colBuyingPrice" prefWidth="86.0" text="Buying Price" />
+            <TableColumn fx:id="colSize" prefWidth="55.0" text="Size" />
+            <TableColumn fx:id="colType" prefWidth="74.0" text="Type" />
+            <TableColumn fx:id="colProfit" prefWidth="55.0" text="Profit" />
+            <TableColumn fx:id="colSupplierId" prefWidth="116.0" text="Supplier ID" />
+            <TableColumn fx:id="colOption" prefWidth="92.0" text="Option" />
          </columns>
       </TableView>
       <Label layoutX="531.0" layoutY="155.0" text="Selling Price" textFill="WHITE">
@@ -82,49 +82,49 @@
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <Label layoutX="531.0" layoutY="201.0" text="Type" textFill="WHITE">
+      <Label layoutX="531.0" layoutY="201.0" text="Category" textFill="WHITE">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <JFXTextField focusColor="WHITE" layoutX="647.0" layoutY="194.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
+      <JFXComboBox fx:id="cmbType" layoutX="647.0" layoutY="194.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
       <Label layoutX="531.0" layoutY="248.0" text="Size" textFill="WHITE">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <JFXTextField focusColor="WHITE" layoutX="647.0" layoutY="241.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
+      <JFXTextField fx:id="txtSize" focusColor="WHITE" layoutX="647.0" layoutY="241.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
       <Label layoutX="531.0" layoutY="294.0" text="Profit " textFill="WHITE">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <JFXTextField focusColor="WHITE" layoutX="647.0" layoutY="287.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
-      <JFXButton layoutX="773.0" layoutY="333.0" prefHeight="31.0" prefWidth="72.0" style="-fx-background-color: #2ecc71;" text="Save" textFill="WHITE">
+      <JFXTextField fx:id="txtProfit" editable="false" focusColor="WHITE" layoutX="647.0" layoutY="287.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
+      <JFXButton onAction="#btnSaveOnAction" layoutX="773.0" layoutY="333.0" prefHeight="31.0" prefWidth="72.0" style="-fx-background-color: #2ecc71;" text="Save" textFill="WHITE">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>
       </JFXButton>
-      <JFXButton layoutX="599.0" layoutY="333.0" prefHeight="31.0" prefWidth="72.0" style="-fx-background-color: #f39c12;" text="Print" textFill="WHITE">
+      <JFXButton onAction="#btnUpdateOnAction" layoutX="599.0" layoutY="333.0" prefHeight="31.0" prefWidth="72.0" style="-fx-background-color: #f39c12;" text="Update" textFill="WHITE">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>
       </JFXButton>
-      <JFXButton layoutX="686.0" layoutY="333.0" prefHeight="31.0" prefWidth="72.0" style="-fx-background-color: #3498db;" text="Clear" textFill="WHITE">
+      <JFXButton onAction="#btnClearOnAction" layoutX="686.0" layoutY="333.0" prefHeight="31.0" prefWidth="72.0" style="-fx-background-color: #3498db;" text="Clear" textFill="WHITE">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>
       </JFXButton>
-      <JFXComboBox layoutX="231.0" layoutY="195.0" prefHeight="25.0" prefWidth="93.0" unFocusColor="#ffaaaa" />
-      <JFXTextField editable="false" focusColor="WHITE" layoutX="333.0" layoutY="196.0" prefHeight="25.0" prefWidth="93.0" promptText="name" unFocusColor="#ffaaaa" />
+      <JFXComboBox fx:id="cmbSupplier" layoutX="231.0" layoutY="195.0" prefHeight="25.0" prefWidth="93.0" unFocusColor="#ffaaaa" />
+      <JFXTextField fx:id="txtSupplierName" editable="false" focusColor="WHITE" layoutX="333.0" layoutY="196.0" prefHeight="25.0" prefWidth="93.0" promptText="name" unFocusColor="#ffaaaa" />
       <Label layoutX="120.0" layoutY="332.0" text="Buying Price" textFill="WHITE">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <JFXTextField focusColor="WHITE" layoutX="230.0" layoutY="321.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
-      <JFXTextField focusColor="WHITE" layoutX="647.0" layoutY="149.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
-      <JFXButton layoutX="492.0" layoutY="333.0" prefHeight="31.0" prefWidth="93.0" style="-fx-background-color: #2ecc71;" text="Add Stock" textFill="WHITE">
+      <JFXTextField fx:id="txtBuyingPrice" focusColor="WHITE" layoutX="230.0" layoutY="321.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
+      <JFXTextField fx:id="txtSellingPrice" focusColor="WHITE" layoutX="647.0" layoutY="149.0" prefHeight="25.0" prefWidth="195.0" unFocusColor="#ffaaaa" />
+      <JFXButton onAction="#btnDeleteOnAction" layoutX="492.0" layoutY="333.0" prefHeight="31.0" prefWidth="93.0" style="-fx-background-color: #e74c3c;" text="Delete" textFill="WHITE">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>

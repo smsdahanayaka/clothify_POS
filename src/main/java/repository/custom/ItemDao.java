@@ -4,9 +4,9 @@ import repository.CrudDao;
 import dto.ItemDto;
 import dto.item.ItemTM;
 
+import javafx.collections.ObservableList;
 import java.sql.SQLException;
-import java.util.List;
 
 public interface ItemDao extends CrudDao<ItemDto,Integer> {
-    List<ItemTM> findAll() throws SQLException, ClassNotFoundException;
+    ObservableList<ItemTM> findAll() throws SQLException, ClassNotFoundException;
 }

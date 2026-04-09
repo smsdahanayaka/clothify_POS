@@ -1,7 +1,6 @@
 package controller;
 
 import com.jfoenix.controls.JFXButton;
-import entity.User;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -13,8 +12,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import utill.SessionManager;
 
 import java.io.IOException;
 import java.net.URL;
@@ -32,25 +33,23 @@ public class DashBordFormController implements Initializable {
     public Label lblDate;
     public Label lblTime;
 
-    User user;
-
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         loadDateAndTime();
-//        lblUserEmail.setText(user.getEmail());
-//        lblUserName.setText("Hello' "+user.getUser_name());
-//        lblUserAType.setText(user.getUser_type());
-//        if (user.getUser_type().equals("Admin")) {
-//            btnReport.setDisable(false);
-//            System.out.println(user);
-//        }
+
+        // show user info from session
+        SessionManager session = SessionManager.getInstance();
+        if (session.getUserName() != null) {
+            lblUserEmail.setText(session.getEmail());
+            lblUserName.setText("Hello " + session.getUserName());
+            lblUserAType.setText(session.getUserType());
+
+            // admin only features
+            if (!session.isAdmin()) {
+                btnReport.setDisable(true);
+            }
+        }
     }
-//    DashBordFormController(){}
-//    DashBordFormController(User user) {
-//        this.user = user;
-//
-//        System.out.println(user);
-//    }
 
     public void btnOrderOnAction(ActionEvent actionEvent) throws IOException {
         URL resource = this.getClass().getResource("/view/place_order_form.fxml");
@@ -65,16 +64,14 @@ public class DashBordFormController implements Initializable {
 
     public void logOutBtnOnAction(ActionEvent actionEvent) {
         try {
+            SessionManager.getInstance().logout();
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/view/login_form.fxml"));
             Parent root1 = (Parent) fxmlLoader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root1));
-            // Get the current window
             Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-            // Close the previous window
             currentStage.close();
             stage.show();
-
         } catch (Exception e) {
             e.printStackTrace();
         }

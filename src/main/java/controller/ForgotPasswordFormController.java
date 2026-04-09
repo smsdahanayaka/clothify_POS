@@ -113,12 +113,11 @@ public class ForgotPasswordFormController implements Initializable {
     }
 
     public char[] getOtp(int len) {
-        String numbers = "0715746038";
+        String numbers = "0123456789";
         Random rNd = new Random();
         char[] otp = new char[len];
         for (int i = 0; i < len; i++) {
             otp[i] = numbers.charAt(rNd.nextInt(numbers.length()));
-
         }
         return otp;
     }
@@ -128,8 +127,7 @@ public class ForgotPasswordFormController implements Initializable {
         String sender = "shanmdahanayaka@gmail.com";
         String recipient = txtEmail.getText();
         try {
-            ResultSet resultSet = CrudUtil.execute("SELECT * FROM user\n" +
-                    "WHERE email = ?;", recipient);
+            ResultSet resultSet = CrudUtil.execute("SELECT * FROM `user` WHERE email = ?", recipient);
             if (resultSet.next()) {
                 otp = getOtp(6);
                 String pw = "nixo ubxy urmo pmkh";
@@ -153,7 +151,7 @@ public class ForgotPasswordFormController implements Initializable {
                     message.setFrom(new InternetAddress(sender));
                     message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipient));
                     message.setSubject("change your password For this is OTP mail");
-                    message.setText(Arrays.toString(otp) + " is your authentication setup code. \n\n hotline : +94779911825");
+                    message.setText(new String(otp) + " is your authentication setup code. \n\n hotline : +94779911825");
                     Transport.send(message);
                     new Alert(Alert.AlertType.INFORMATION, "otp has been send please check your email !").show();
                     txtOtp.setDisable(false);
@@ -173,10 +171,15 @@ public class ForgotPasswordFormController implements Initializable {
     }
 
     public void btnSavedOnAction(ActionEvent actionEvent) {
+        // validate password strength
+        if (!utill.ValidationUtil.isValidPassword(txtConfirmPassword.getText())) {
+            new Alert(Alert.AlertType.ERROR, "Password must be 8+ characters with at least one letter, one number, and one symbol !").show();
+            return;
+        }
         try {
-           boolean isUpdate= CrudUtil.execute("UPDATE user\n" +
-                    "SET password = ?\n" +
-                    "WHERE email = ?;",txtConfirmPassword.getText(),txtEmail.getText());
+           // hash the password before saving
+           String hashedPassword = org.mindrot.jbcrypt.BCrypt.hashpw(txtConfirmPassword.getText(), org.mindrot.jbcrypt.BCrypt.gensalt(12));
+           boolean isUpdate= CrudUtil.execute("UPDATE `user` SET password = ? WHERE email = ?",hashedPassword,txtEmail.getText());
            if (isUpdate){
                new Alert(Alert.AlertType.INFORMATION, "Your password change Success !").show();
            }else {

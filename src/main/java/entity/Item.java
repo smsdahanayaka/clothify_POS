@@ -15,7 +15,7 @@ import lombok.Setter;
 public class Item {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String itemCode;
+    private Integer itemCode;
     private String description;
     private int quantity;
     private double sellingPrice;

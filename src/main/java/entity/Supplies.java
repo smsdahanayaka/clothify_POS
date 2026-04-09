@@ -15,7 +15,7 @@ public class Supplies {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     private String name;
-    private String itemCode;
+    private Integer itemCode;
     private String description;
     private int qty;
 }

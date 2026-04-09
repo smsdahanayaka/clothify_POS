@@ -11,6 +11,8 @@ import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import org.mindrot.jbcrypt.BCrypt;
 import utill.CrudUtil;
+import utill.SessionManager;
+import utill.ValidationUtil;
 
 import java.net.URL;
 import java.sql.SQLException;
@@ -25,17 +27,54 @@ public class UserRegistrationFormController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // nothing extra for now
+        // allow first user registration if no users exist in database
+        // after that, only admin can register new users
+        try {
+            java.sql.ResultSet rs = CrudUtil.execute("SELECT COUNT(*) as cnt FROM `user`");
+            if (rs.next() && rs.getInt("cnt") > 0) {
+                // users exist - check if current user is admin
+                if (!SessionManager.getInstance().isAdmin()) {
+                    btnCreate.setDisable(true);
+                    new Alert(Alert.AlertType.WARNING, "Only Admin can register new users !").show();
+                }
+            }
+            // if no users exist, allow registration (first time setup)
+        } catch (SQLException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
     }
 
     public void btnCreateOnAction(ActionEvent event) {
-        // Basic validation
+        // check admin access (skip check if no users exist - first time setup)
+        try {
+            java.sql.ResultSet rs = CrudUtil.execute("SELECT COUNT(*) as cnt FROM `user`");
+            if (rs.next() && rs.getInt("cnt") > 0 && !SessionManager.getInstance().isAdmin()) {
+                new Alert(Alert.AlertType.ERROR, "Only Admin can register new users !").show();
+                return;
+            }
+        } catch (SQLException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        // basic validation
         if (txtUserName.getText().isEmpty() ||
                 txtEmail.getText().isEmpty() ||
                 txtUserPassword.getText().isEmpty() ||
                 txtConformUserPassword.getText().isEmpty() ||
                 cmbUserType.getValue() == null) {
             new Alert(Alert.AlertType.ERROR, "Please fill all fields!").show();
+            return;
+        }
+
+        // email validation
+        if (!ValidationUtil.isValidEmail(txtEmail.getText())) {
+            new Alert(Alert.AlertType.ERROR, "Please enter a valid email !").show();
+            return;
+        }
+
+        // password validation - 8+ chars with numbers, letters, symbols
+        if (!ValidationUtil.isValidPassword(txtUserPassword.getText())) {
+            new Alert(Alert.AlertType.ERROR, "Password must be 8+ characters with at least one letter, one number, and one symbol !").show();
             return;
         }
 
@@ -46,7 +85,7 @@ public class UserRegistrationFormController implements Initializable {
 
         try {
             boolean isSaved = CrudUtil.execute(
-                    "INSERT INTO user(user_name, email, password, user_type) VALUES (?, ?, ?, ?)",
+                    "INSERT INTO `user`(user_name, email, password, user_type) VALUES (?, ?, ?, ?)",
                     txtUserName.getText(),
                     txtEmail.getText(),
                     BCrypt.hashpw(txtUserPassword.getText(), BCrypt.gensalt(12)),

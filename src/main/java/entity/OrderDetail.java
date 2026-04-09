@@ -15,8 +15,8 @@ public class OrderDetail {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String orderId;
-    private String itemCode;
+    private Integer orderId;
+    private Integer itemCode;
     private int qty;
     private double unitPrice;
     private double totalProfit;

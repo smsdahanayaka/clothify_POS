@@ -13,10 +13,10 @@ import lombok.*;
 public class Payment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String paymentId;
+    private Integer paymentId;
     private double cash;
     private double balance;
     private String date;
     private boolean isPayByCash;
-    private String orderId;
+    private Integer orderId;
 }

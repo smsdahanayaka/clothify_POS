@@ -1,7 +1,6 @@
 package repository;
 
-import repository.custom.impl.EmployeeDaoImpl;
-import repository.custom.impl.ItemDaoImpl;
+import repository.custom.impl.*;
 
 public class DaoFactory {
     private static DaoFactory daoFactory;
@@ -12,13 +11,18 @@ public class DaoFactory {
         return daoFactory!=null?daoFactory:(daoFactory=new DaoFactory());
     }
     public enum DaoType{
-        ITEM,EMPLOYEE
+        ITEM,EMPLOYEE,SUPPLIER,ORDER,ORDER_DETAIL,USER,PAYMENT,SALES_RETURN
     }
     public <T extends SuperDao>T getDaoType(DaoType type){
         switch (type){
-                        //This is a type cast
             case ITEM:return (T)new ItemDaoImpl();
             case EMPLOYEE:return (T) new EmployeeDaoImpl();
+            case SUPPLIER:return (T) new SupplierDaoImpl();
+            case ORDER:return (T) new OrderDaoImpl();
+            case ORDER_DETAIL:return (T) new OrderDetailDaoImpl();
+            case USER:return (T) new UserDaoImpl();
+            case PAYMENT:return (T) new PaymentDaoImpl();
+            case SALES_RETURN:return (T) new SalesReturnDaoImpl();
             default:return null;
         }
     }

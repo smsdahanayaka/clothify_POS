@@ -16,8 +16,8 @@ public class SalesReturnDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String returnId;
-    private String itemCode;
+    private Integer returnId;
+    private Integer itemCode;
     private int qty;
     private double discount;
     private double unitPrice;
